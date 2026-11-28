@@ -1,0 +1,24 @@
+# Core scientific stack
+numpy
+pandas
+matplotlib
+seaborn
+
+# Classical machine learning + feature extraction
+scikit-learn
+scikit-image
+pillow
+joblib
+
+# Deep learning (see README for installing the CUDA build of PyTorch)
+torch
+torchvision
+grad-cam
+
+# Utilities
+tqdm
+jupyter
+kaggle
+
+# Demo app
+gradio

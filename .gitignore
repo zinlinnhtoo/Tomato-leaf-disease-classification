@@ -1,0 +1,28 @@
+# Data and trained models are large -> never commit them
+data/
+models/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Secrets (Kaggle API token)
+kaggle.json
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Gradio temp files
+.gradio/
+flagged/
