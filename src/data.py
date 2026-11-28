@@ -298,7 +298,11 @@ def get_dataloaders(
         "persistent_workers": num_workers > 0,
         "worker_init_fn": _seed_worker,
     }
-    train_loader = DataLoader(train_set, shuffle=True, generator=generator, **common)
+    # drop_last=True: 12 712 = 397 * 32 + 8, so the last batch would contain only 8 images.
+    # BatchNorm would then update its running mean/variance (used at evaluation time) from
+    # those 8 images, which can make validation accuracy drop sharply for that epoch.
+    # Dropping them costs nothing, since the shuffle picks different images each epoch.
+    train_loader = DataLoader(train_set, shuffle=True, generator=generator, drop_last=True, **common)
     val_loader = DataLoader(val_set, shuffle=False, **common)
     test_loader = DataLoader(test_set, shuffle=False, **common)
     return train_loader, val_loader, test_loader
