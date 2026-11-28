@@ -1,5 +1,9 @@
 # Data and trained models are large -> never commit them
-data/
+# ("data/*" instead of "data/" so that the field-test README below can be re-included)
+data/*
+!data/field_test/
+data/field_test/*
+!data/field_test/README.md
 models/
 
 # Python

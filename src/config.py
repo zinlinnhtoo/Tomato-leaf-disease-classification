@@ -38,6 +38,9 @@ PLANTVILLAGE_COLOR_DIR: Path = RAW_DIR / "plantvillage dataset" / "color"
 
 # Tomato-only images with clean class names: data/tomato/<class_name>/*.jpg
 TOMATO_DIR: Path = DATA_DIR / "tomato"
+# Your own tomato leaf photos (phone / internet) for the field test in notebook 05c.
+# The images themselves stay out of git; only the README is committed.
+FIELD_TEST_DIR: Path = DATA_DIR / "field_test"
 
 MODELS_DIR: Path = PROJECT_ROOT / "models"
 RESULTS_DIR: Path = PROJECT_ROOT / "results"
