@@ -1,0 +1,11 @@
+,precision,recall,f1-score,support
+bacterial_spot,0.943,0.887,0.914,319
+early_blight,0.727,0.64,0.681,150
+healthy,0.966,0.954,0.96,239
+late_blight,0.889,0.84,0.864,287
+leaf_mold,0.896,0.783,0.836,143
+mosaic_virus,0.839,0.839,0.839,56
+septoria_leaf_spot,0.894,0.857,0.875,265
+spider_mites_two_spotted_spider_mite,0.848,0.908,0.877,251
+target_spot,0.791,0.867,0.827,210
+yellow_leaf_curl_virus,0.927,0.981,0.953,804
