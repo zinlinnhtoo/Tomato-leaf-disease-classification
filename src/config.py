@@ -9,8 +9,12 @@ Example:
 """
 
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-import torch
+# torch is only needed by get_device(), so we import it there. This lets
+# data-preparation scripts use config.py even before PyTorch is installed.
+if TYPE_CHECKING:
+    import torch
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -26,7 +30,12 @@ SPLITS_DIR: Path = DATA_DIR / "splits"        # train/val/test file lists (CSV)
 
 # Location of the "color" images inside the extracted Kaggle dataset.
 # The Kaggle archive unpacks to: plantvillage dataset/color/<ClassName>/*.jpg
+# NOTE: scripts should *search* for the "color" folder rather than trust this
+# path, because the layout depends on how the zip was extracted.
 PLANTVILLAGE_COLOR_DIR: Path = RAW_DIR / "plantvillage dataset" / "color"
+
+# Tomato-only images with clean class names: data/tomato/<class_name>/*.jpg
+TOMATO_DIR: Path = DATA_DIR / "tomato"
 
 MODELS_DIR: Path = PROJECT_ROOT / "models"
 RESULTS_DIR: Path = PROJECT_ROOT / "results"
@@ -75,7 +84,7 @@ BATCH_SIZE: int = 32
 FIGURE_DPI: int = 150
 
 
-def get_device() -> torch.device:
+def get_device() -> "torch.device":
     """Return the best available PyTorch device.
 
     Checks, in order of preference:
@@ -87,6 +96,8 @@ def get_device() -> torch.device:
         torch.device: The device to move models and tensors to,
         e.g. ``model.to(get_device())``.
     """
+    import torch  # imported here on purpose, see the note at the top of the file
+
     if torch.cuda.is_available():
         return torch.device("cuda")
     # torch.backends.mps only exists in newer PyTorch versions, so check safely.
@@ -100,7 +111,7 @@ def ensure_dirs() -> None:
 
     Safe to call many times; existing folders are left untouched.
     """
-    for folder in (RAW_DIR, PROCESSED_DIR, SPLITS_DIR, MODELS_DIR, FIGURES_DIR, TABLES_DIR):
+    for folder in (RAW_DIR, TOMATO_DIR, PROCESSED_DIR, SPLITS_DIR, MODELS_DIR, FIGURES_DIR, TABLES_DIR):
         folder.mkdir(parents=True, exist_ok=True)
 
 
