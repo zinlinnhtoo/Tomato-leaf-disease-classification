@@ -1,0 +1,2 @@
+feature,model,best_params,val_accuracy,val_f1_macro,test_accuracy,test_f1_macro,test_f1_weighted,n_test
+color,SVM-RBF,{'C': 10},0.9629,0.956,0.9622,0.9556,0.9622,2724

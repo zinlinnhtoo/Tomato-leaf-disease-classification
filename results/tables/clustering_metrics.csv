@@ -1,0 +1,4 @@
+feature,representation,n_dims,k,ARI,NMI,homogeneity,completeness,silhouette,inertia,time_s
+color,full,96,10,0.1902,0.3588,0.36,0.3577,0.0986,808724.0,0.4437
+color,PCA-50,50,10,0.1979,0.3596,0.3585,0.3607,0.1091,734259.1875,0.2828
+color,random baseline,0,10,-0.0,0.0014,0.0015,0.0014,,,0.0

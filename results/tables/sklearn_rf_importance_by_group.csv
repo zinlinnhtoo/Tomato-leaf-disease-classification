@@ -1,0 +1,5 @@
+group,n_features,total,per_feature
+colour histogram,96,0.4002,0.0042
+colour moments,18,0.1182,0.0066
+texture (GLCM),10,0.056,0.0056
+HOG,1764,0.4256,0.0002
