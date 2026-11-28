@@ -1,0 +1,27 @@
+file,true,predicted,confidence,prob_of_true_class,black_background
+d5bddab9-06bd-488f-a844-97bd75c6b061___RS_Erly.B 6662.JPG,early_blight,septoria_leaf_spot,0.962,0.02,False
+0621aab4-b9fd-4012-b0a6-ba72e63cd87d___RS_Erly.B 8220.JPG,early_blight,late_blight,0.911,0.089,False
+290ea84a-2458-4291-8065-644c5a826935___Com.G_TgS_FL 0039.JPG,target_spot,bacterial_spot,0.887,0.098,False
+dbf92257-e88c-45b3-b5c4-0731bab518e3___Com.G_SpM_FL 1297.JPG,spider_mites_two_spotted_spider_mite,mosaic_virus,0.874,0.011,False
+093309e9-6802-4e67-9d9c-b944aff0f743___Com.G_TgS_FL 9732.JPG,target_spot,spider_mites_two_spotted_spider_mite,0.869,0.123,False
+240300f1-a601-4363-84e8-670af8a124a1___RS_Erly.B 7762.JPG,early_blight,target_spot,0.858,0.132,False
+21aa9ddb-0051-41c7-b1e3-316c20c64483___Com.G_TgS_FL 8151.JPG,target_spot,spider_mites_two_spotted_spider_mite,0.836,0.154,False
+43a3cb8d-14b2-47c2-a3bd-22a5956ea118___Com.G_TgS_FL 9983.JPG,target_spot,yellow_leaf_curl_virus,0.827,0.13,False
+d099777c-8b33-4924-af9e-d3dd96c2de37___RS_Erly.B 7790.JPG,early_blight,septoria_leaf_spot,0.78,0.203,False
+20ab7535-34d8-4bac-b3a7-4fa929a1bed3___GHLB2 Leaf 59.1.JPG,late_blight,leaf_mold,0.772,0.035,False
+cd2cd0c6-bf72-4bfb-9647-58f5358638d4___Matt.S_CG 6020.JPG,septoria_leaf_spot,late_blight,0.755,0.244,False
+ba09e9e0-fafc-4303-b1e3-136fa924d339___RS_HL 0403.JPG,healthy,spider_mites_two_spotted_spider_mite,0.755,0.244,False
+2179421c-3ce3-4581-8b65-17da6fffd3db___RS_Erly.B 7730.JPG,early_blight,target_spot,0.69,0.29,False
+762585ed-e09c-43c8-8297-8b6ef503ecb0___RS_Erly.B 7420.JPG,early_blight,yellow_leaf_curl_virus,0.632,0.272,False
+f88f405a-176b-479c-9028-913957456752___Com.G_SpM_FL 9638.JPG,spider_mites_two_spotted_spider_mite,target_spot,0.629,0.366,False
+52b3119d-4f5e-41b0-948f-7a1d3b1341eb___JR_Sept.L.S 8495.JPG,septoria_leaf_spot,spider_mites_two_spotted_spider_mite,0.624,0.182,False
+2cb00d76-a875-4c94-a383-6e55534d1506___JR_Sept.L.S 8507.JPG,septoria_leaf_spot,late_blight,0.607,0.381,False
+64d0749a-a83f-41da-a321-b03d61167454___RS_Erly.B 7846.JPG,early_blight,target_spot,0.607,0.38,False
+38c6a01b-91c0-431b-8f58-05fa43cf94b7___RS_Erly.B 9408.JPG,early_blight,late_blight,0.594,0.383,False
+d75573fb-2bd8-43fa-9af5-3f219e35142f___RS_Late.B 5070.JPG,late_blight,early_blight,0.552,0.433,False
+324bf28d-7005-4845-9931-012f2a972b37___Com.G_SpM_FL 1506.JPG,spider_mites_two_spotted_spider_mite,yellow_leaf_curl_virus,0.539,0.018,False
+d28089d2-6e51-4b8d-866c-88ecaf0239ac___Com.G_SpM_FL 9422.JPG,spider_mites_two_spotted_spider_mite,target_spot,0.498,0.468,False
+1a8e252e-a75b-4d39-9dfb-e09434029183___Com.G_TgS_FL 0711.JPG,target_spot,leaf_mold,0.482,0.452,False
+35b0ec56-80f9-4fee-bbf4-b80f782ad37b___Com.G_TgS_FL 9985.JPG,target_spot,yellow_leaf_curl_virus,0.464,0.411,False
+427229e9-359c-49c5-8dfd-b721a3802899___RS_Erly.B 7861.JPG,early_blight,septoria_leaf_spot,0.456,0.423,False
+fcbc5323-1679-416c-bb10-534e686f21bd___RS_Erly.B 7801.JPG,early_blight,spider_mites_two_spotted_spider_mite,0.414,0.359,False

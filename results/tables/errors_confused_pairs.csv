@@ -1,0 +1,16 @@
+class A,class B,A predicted as B,B predicted as A,total
+spider_mites_two_spotted_spider_mite,target_spot,2,2,4
+early_blight,septoria_leaf_spot,3,0,3
+early_blight,target_spot,3,0,3
+early_blight,late_blight,2,1,3
+target_spot,yellow_leaf_curl_virus,2,0,2
+late_blight,septoria_leaf_spot,0,2,2
+early_blight,spider_mites_two_spotted_spider_mite,1,0,1
+early_blight,yellow_leaf_curl_virus,1,0,1
+healthy,spider_mites_two_spotted_spider_mite,1,0,1
+late_blight,leaf_mold,1,0,1
+septoria_leaf_spot,spider_mites_two_spotted_spider_mite,1,0,1
+spider_mites_two_spotted_spider_mite,yellow_leaf_curl_virus,1,0,1
+bacterial_spot,target_spot,0,1,1
+leaf_mold,target_spot,0,1,1
+mosaic_virus,spider_mites_two_spotted_spider_mite,0,1,1

@@ -1,9 +1,11 @@
 """Final evaluation helpers: predictions, metrics, timing and statistical tests.
 
-Used by ``notebooks/05_evaluation.ipynb``, the only place where the deep
-models see the test set.
+Used by ``notebooks/05_evaluation.ipynb`` (the single test evaluation of the
+deep models) and ``notebooks/05b_error_analysis.ipynb`` (which only studies
+the mistakes of that same final model; nothing is retrained or tuned).
 
     predict_torch            - predictions of a PyTorch model on a DataLoader
+    predict_proba_torch      - softmax probabilities of a PyTorch model on a DataLoader
     classification_metrics   - accuracy and macro precision / recall / F1
     time_per_image_ms        - average inference time per image (batch size 1)
     training_time_minutes    - total training time from saved fit() histories
@@ -47,6 +49,28 @@ def predict_torch(model: nn.Module, loader: DataLoader, device: torch.device) ->
         all_pred.append(logits.argmax(dim=1).cpu().numpy())
         all_true.append(labels.numpy())
     return np.concatenate(all_true), np.concatenate(all_pred)
+
+
+@torch.no_grad()
+def predict_proba_torch(model: nn.Module, loader: DataLoader, device: torch.device) -> tuple[np.ndarray, np.ndarray]:
+    """Softmax class probabilities of a PyTorch model for every image in a DataLoader.
+
+    Args:
+        model: Trained network (switched to eval mode here).
+        loader: DataLoader that is NOT shuffled.
+        device: cuda / mps / cpu.
+
+    Returns:
+        ``(y_true, probs)`` where ``probs`` has shape (n_images, n_classes) and each row sums to 1.
+    """
+    model.to(device)
+    model.eval()
+    all_true, all_probs = [], []
+    for images, labels in loader:
+        logits = model(images.to(device))
+        all_probs.append(torch.softmax(logits, dim=1).cpu().numpy())
+        all_true.append(labels.numpy())
+    return np.concatenate(all_true), np.concatenate(all_probs)
 
 
 def classification_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:

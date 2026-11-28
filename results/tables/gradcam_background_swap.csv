@@ -1,0 +1,11 @@
+class,accuracy_original,accuracy_black_bg,accuracy_uniform_grey_bg,now_late_blight,n
+bacterial_spot,1.0,0.06,0.956,0.655,319
+early_blight,0.932,0.392,0.635,0.595,148
+healthy,0.996,0.008,0.181,0.971,238
+late_blight,0.992,1.0,0.992,0.008,263
+leaf_mold,1.0,0.287,0.28,0.713,143
+mosaic_virus,1.0,0.018,0.054,0.875,56
+septoria_leaf_spot,0.989,0.041,0.15,0.556,266
+spider_mites_two_spotted_spider_mite,0.984,0.179,0.464,0.75,252
+target_spot,0.972,0.118,0.303,0.758,211
+yellow_leaf_curl_virus,1.0,0.169,0.885,0.738,803
