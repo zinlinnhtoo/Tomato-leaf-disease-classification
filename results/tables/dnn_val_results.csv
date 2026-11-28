@@ -1,2 +1,2 @@
 model,input,params,best_epoch,epochs_run,train_time_min,val_accuracy,val_f1_macro
-DNN (512-256),raw 64x64 pixels,6427402,20,25,4.37,0.8932,0.8627
+DNN (512-256),raw 64x64 pixels,6427402,20,25,1.82,0.895,0.8667
