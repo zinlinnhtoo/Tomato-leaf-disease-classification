@@ -1,9 +1,10 @@
 """Neural network architectures for the project.
 
     DNN              - fully connected network on flattened pixels
+    LeafCNN          - convolutional network trained from scratch
     count_parameters - number of trainable weights in a model
 
-(The CNN and the ResNet18 transfer-learning model will be added here later.)
+(The ResNet18 transfer-learning model will be added here later.)
 """
 
 from collections.abc import Sequence
@@ -71,6 +72,95 @@ class DNN(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """Map a batch of images (B, 3, H, W) to class logits (B, num_classes)."""
         return self.network(x)
+
+
+def conv_block(in_channels: int, out_channels: int) -> nn.Sequential:
+    """One CNN building block: Conv3x3 -> BatchNorm -> ReLU -> MaxPool(2).
+
+    - **Conv2d(3x3, padding=1)**: slides ``out_channels`` small 3x3 filters over
+      the image. Each output value is a dot product between a filter and a
+      3x3 patch (over all input channels). padding=1 keeps height/width the same.
+      ``bias=False`` because the BatchNorm right after it has its own shift (beta),
+      so a conv bias would be redundant.
+    - **BatchNorm2d**: normalises each channel over the batch and all positions.
+    - **ReLU**: non-linearity.
+    - **MaxPool2d(2)**: keeps the largest value in each 2x2 window, so height and
+      width are halved. This makes the features a bit tolerant to small shifts
+      and lets later filters "see" a larger part of the image.
+
+    Args:
+        in_channels: Number of input feature maps.
+        out_channels: Number of filters (= output feature maps).
+
+    Returns:
+        The block as an ``nn.Sequential``.
+    """
+    return nn.Sequential(
+        nn.Conv2d(in_channels, out_channels, kernel_size=3, padding=1, bias=False),
+        nn.BatchNorm2d(out_channels),
+        nn.ReLU(),
+        nn.MaxPool2d(kernel_size=2),
+    )
+
+
+class LeafCNN(nn.Module):
+    """Convolutional neural network trained from scratch (input 3 x 128 x 128).
+
+    Four conv blocks double the number of channels while halving the size:
+
+        input   3 x 128 x 128
+        block1  32 x 64 x 64
+        block2  64 x 32 x 32
+        block3 128 x 16 x 16
+        block4 256 x  8 x  8
+        AdaptiveAvgPool -> 256 numbers (average of each feature map)
+        Dropout(0.3) -> Linear(256, 10) -> logits
+
+    Compared with the DNN, a CNN uses **local** filters (each output only looks at
+    a 3x3 neighbourhood) and **weight sharing** (the same filter is used at every
+    position). That is why it needs far fewer parameters, and why it can detect a
+    lesion wherever it appears on the leaf.
+
+    The blocks are stored as separate attributes (``block1`` ... ``block4``) so we
+    can look at the intermediate feature maps in the notebook.
+
+    Args:
+        num_classes: Number of output classes.
+        channels: Number of filters in each of the four blocks.
+        dropout: Dropout probability before the final linear layer.
+    """
+
+    def __init__(
+        self,
+        num_classes: int = NUM_CLASSES,
+        channels: Sequence[int] = (32, 64, 128, 256),
+        dropout: float = 0.3,
+    ) -> None:
+        super().__init__()
+        self.block1 = conv_block(3, channels[0])
+        self.block2 = conv_block(channels[0], channels[1])
+        self.block3 = conv_block(channels[1], channels[2])
+        self.block4 = conv_block(channels[2], channels[3])
+        # Global average pooling: one number per feature map, whatever the input size.
+        self.pool = nn.AdaptiveAvgPool2d(1)
+        self.dropout = nn.Dropout(dropout)
+        self.classifier = nn.Linear(channels[3], num_classes)
+
+    def features(self, x: torch.Tensor) -> list[torch.Tensor]:
+        """Return the output of every conv block (used to visualise feature maps)."""
+        outputs = []
+        for block in [self.block1, self.block2, self.block3, self.block4]:
+            x = block(x)
+            outputs.append(x)
+        return outputs
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """Map a batch of images (B, 3, 128, 128) to class logits (B, num_classes)."""
+        x = self.block4(self.block3(self.block2(self.block1(x))))
+        x = self.pool(x)            # (B, 256, 1, 1)
+        x = torch.flatten(x, 1)     # (B, 256)
+        x = self.dropout(x)
+        return self.classifier(x)
 
 
 def count_parameters(model: nn.Module) -> int:

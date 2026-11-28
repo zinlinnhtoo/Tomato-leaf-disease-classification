@@ -256,9 +256,11 @@ def plot_history(history: dict, title: str, save_path: str | Path | None = None)
         ax.spines[["top", "right"]].set_visible(False)
         ax.legend(frameon=False)
     if best_epoch:
-        axes[1].annotate(f"best epoch {best_epoch}\nval acc {history['best_val_acc']:.3f}",
-                         (best_epoch, history["best_val_acc"]), xytext=(-10, -36),
-                         textcoords="offset points", ha="right", fontsize=9, color="#555555")
+        # Text in the empty lower-right corner of the accuracy panel (axes coordinates),
+        # so it never sits on top of the curves.
+        axes[1].text(0.97, 0.05, f"best epoch {best_epoch} (dashed line)\nval acc {history['best_val_acc']:.3f}",
+                     transform=axes[1].transAxes, ha="right", va="bottom", fontsize=9, color="#555555",
+                     bbox={"facecolor": "white", "edgecolor": "none", "pad": 2})
     axes[0].set_title("Loss")
     axes[1].set_title("Accuracy")
     fig.suptitle(title, fontweight="bold", y=1.02)
