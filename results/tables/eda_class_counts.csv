@@ -1,0 +1,11 @@
+label_name,train,val,test,total,share_%
+yellow_leaf_curl_virus,3750,804,803,5357,29.5
+bacterial_spot,1489,319,319,2127,11.7
+late_blight,1336,287,286,1909,10.5
+septoria_leaf_spot,1240,265,266,1771,9.8
+spider_mites_two_spotted_spider_mite,1173,251,252,1676,9.2
+healthy,1114,239,238,1591,8.8
+target_spot,983,210,211,1404,7.7
+early_blight,700,150,150,1000,5.5
+leaf_mold,666,143,143,952,5.2
+mosaic_virus,261,56,56,373,2.1

@@ -1,0 +1,11 @@
+label_name,images_with_black_background,train_images,share_%
+bacterial_spot,0,1489,0.0
+early_blight,3,700,0.4
+healthy,0,1114,0.0
+late_blight,105,1336,7.9
+leaf_mold,0,666,0.0
+mosaic_virus,0,261,0.0
+septoria_leaf_spot,0,1240,0.0
+spider_mites_two_spotted_spider_mite,0,1173,0.0
+target_spot,0,983,0.0
+yellow_leaf_curl_virus,0,3750,0.0

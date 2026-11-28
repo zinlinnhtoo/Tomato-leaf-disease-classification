@@ -27,6 +27,8 @@ DATA_DIR: Path = PROJECT_ROOT / "data"
 RAW_DIR: Path = DATA_DIR / "raw"              # Kaggle download goes here
 PROCESSED_DIR: Path = DATA_DIR / "processed"  # tomato-only images / features
 SPLITS_DIR: Path = DATA_DIR / "splits"        # train/val/test file lists (CSV)
+SPLITS_CSV: Path = DATA_DIR / "splits.csv"     # the ONE train/val/test split used by all models
+CACHE_DIR: Path = DATA_DIR / "cache"          # cached NumPy arrays for scikit-learn
 
 # Location of the "color" images inside the extracted Kaggle dataset.
 # The Kaggle archive unpacks to: plantvillage dataset/color/<ClassName>/*.jpg
@@ -78,6 +80,11 @@ assert abs(TRAIN_RATIO + VAL_RATIO + TEST_RATIO - 1.0) < 1e-9, "Split ratios mus
 # ---------------------------------------------------------------------------
 BATCH_SIZE: int = 32
 
+# ImageNet channel statistics (R, G, B). Pretrained models such as ResNet18 were
+# trained on images normalised with these values, so we use them for all models.
+IMAGENET_MEAN: tuple[float, float, float] = (0.485, 0.456, 0.406)
+IMAGENET_STD: tuple[float, float, float] = (0.229, 0.224, 0.225)
+
 # ---------------------------------------------------------------------------
 # Figures
 # ---------------------------------------------------------------------------
@@ -111,7 +118,7 @@ def ensure_dirs() -> None:
 
     Safe to call many times; existing folders are left untouched.
     """
-    for folder in (RAW_DIR, TOMATO_DIR, PROCESSED_DIR, SPLITS_DIR, MODELS_DIR, FIGURES_DIR, TABLES_DIR):
+    for folder in (RAW_DIR, TOMATO_DIR, CACHE_DIR, PROCESSED_DIR, SPLITS_DIR, MODELS_DIR, FIGURES_DIR, TABLES_DIR):
         folder.mkdir(parents=True, exist_ok=True)
 
 

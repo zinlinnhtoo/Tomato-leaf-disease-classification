@@ -2,11 +2,16 @@
 
 import os
 import random
+from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 import torch
 
-from src.config import RANDOM_SEED
+from src.config import FIGURE_DPI, FIGURES_DIR, RANDOM_SEED
+
+if TYPE_CHECKING:  # only for the type hint, so importing utils stays fast
+    import matplotlib.figure
 
 
 def set_seed(seed: int = RANDOM_SEED) -> None:
@@ -35,3 +40,21 @@ def set_seed(seed: int = RANDOM_SEED) -> None:
     # Make cuDNN pick deterministic algorithms instead of the fastest ones
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
+
+
+def save_figure(fig: "matplotlib.figure.Figure", filename: str) -> Path:
+    """Save a matplotlib figure to results/figures/ at the project's standard DPI.
+
+    Args:
+        fig: The figure to save (e.g. from ``fig, ax = plt.subplots()``).
+        filename: File name such as ``"eda_class_distribution.png"``.
+
+    Returns:
+        The full path of the saved file.
+    """
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    path = FIGURES_DIR / filename
+    # bbox_inches="tight" trims empty white margins around the figure.
+    fig.savefig(path, dpi=FIGURE_DPI, bbox_inches="tight")
+    print(f"Saved figure: {path.relative_to(FIGURES_DIR.parent.parent)}")
+    return path
