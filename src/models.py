@@ -2,15 +2,16 @@
 
     DNN              - fully connected network on flattened pixels
     LeafCNN          - convolutional network trained from scratch
+    build_resnet18   - ImageNet-pretrained ResNet18 with a new 10-class output layer
+    set_backbone_trainable - freeze / unfreeze everything except the output layer
     count_parameters - number of trainable weights in a model
-
-(The ResNet18 transfer-learning model will be added here later.)
 """
 
 from collections.abc import Sequence
 
 import torch
 from torch import nn
+from torchvision import models
 
 from src.config import IMG_SIZE_SMALL, NUM_CLASSES
 
@@ -161,6 +162,50 @@ class LeafCNN(nn.Module):
         x = torch.flatten(x, 1)     # (B, 256)
         x = self.dropout(x)
         return self.classifier(x)
+
+
+def build_resnet18(num_classes: int = NUM_CLASSES, pretrained: bool = True) -> nn.Module:
+    """ResNet18 for transfer learning: ImageNet weights plus a new output layer.
+
+    ResNet18 was trained on ImageNet (1.2 million photos, 1000 classes). Its last
+    layer ``fc`` is ``Linear(512, 1000)``, one score per ImageNet class. We replace
+    it with a fresh ``Linear(512, num_classes)``. Everything before it (the
+    "backbone") keeps the pretrained weights and turns an image into 512 features.
+
+    The first call downloads the weights (about 45 MB) to the torch cache folder.
+
+    Args:
+        num_classes: Number of output classes.
+        pretrained: Load the ImageNet weights (False = random initialisation).
+
+    Returns:
+        The model.
+    """
+    weights = models.ResNet18_Weights.IMAGENET1K_V1 if pretrained else None
+    model = models.resnet18(weights=weights)
+    in_features = model.fc.in_features          # 512
+    model.fc = nn.Linear(in_features, num_classes)
+    return model
+
+
+def set_backbone_trainable(model: nn.Module, trainable: bool) -> None:
+    """Freeze (``trainable=False``) or unfreeze all layers except the output layer ``fc``.
+
+    A frozen parameter has ``requires_grad=False``: no gradient is computed for it
+    and the optimizer never changes it. The output layer always stays trainable.
+
+    Note: freezing does not stop BatchNorm layers from updating their *running*
+    mean/variance in ``model.train()`` mode. Those are statistics, not parameters.
+
+    Args:
+        model: A model from ``build_resnet18``.
+        trainable: True to unfreeze the backbone, False to freeze it.
+    """
+    for name, parameter in model.named_parameters():
+        if name.startswith("fc."):
+            parameter.requires_grad = True
+        else:
+            parameter.requires_grad = trainable
 
 
 def count_parameters(model: nn.Module) -> int:

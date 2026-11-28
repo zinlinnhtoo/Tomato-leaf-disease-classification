@@ -66,6 +66,9 @@ RANDOM_SEED: int = 42
 IMG_SIZE_SMALL: int = 64
 # Larger images for CNNs and transfer learning.
 IMG_SIZE_CNN: int = 128
+# ResNet18 was pretrained on ImageNet at 224 x 224, so its filters work best at that
+# scale. Used for transfer learning when a GPU is available (128 on CPU).
+IMG_SIZE_RESNET: int = 224
 
 # ---------------------------------------------------------------------------
 # Train / validation / test split (stratified by class)

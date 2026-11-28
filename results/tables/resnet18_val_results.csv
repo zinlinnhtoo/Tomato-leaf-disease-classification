@@ -1,0 +1,2 @@
+model,img_size,params,pretrained,epochs_run,best_epoch,train_time_min,val_loss,val_accuracy,val_f1_macro
+"ResNet18 (ImageNet, fine-tuned)",224,11181642,True,15,15,8.7,0.0325,0.9905,0.9871

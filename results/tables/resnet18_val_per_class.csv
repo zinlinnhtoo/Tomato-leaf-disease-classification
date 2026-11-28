@@ -1,0 +1,11 @@
+class,ResNet18,LeafCNN + aug,difference,support
+bacterial_spot,0.997,0.989,0.008,319
+early_blight,0.955,0.98,-0.025,150
+healthy,0.992,0.996,-0.004,239
+late_blight,0.974,0.986,-0.012,287
+leaf_mold,0.986,0.993,-0.007,143
+mosaic_virus,0.991,1.0,-0.009,56
+septoria_leaf_spot,0.992,0.991,0.001,265
+spider_mites_two_spotted_spider_mite,0.994,0.976,0.018,251
+target_spot,0.991,0.969,0.022,210
+yellow_leaf_curl_virus,0.999,0.998,0.001,804
