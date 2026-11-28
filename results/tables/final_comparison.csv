@@ -1,0 +1,6 @@
+model,input,test_accuracy,test_precision_macro,test_recall_macro,test_f1_macro,test_errors,val_accuracy,val_f1_macro,params,train_time_min,ms_per_image_cpu,ms_per_image_gpu
+SVM-RBF + colour,96 colour features,0.9622,0.9562,0.9551,0.9556,103,0.9629,0.956,,0.1483,1.6334,
+DNN,raw 64x64 pixels,0.884,0.8522,0.8483,0.8501,316,0.895,0.8667,6427402.0,1.8184,1.1158,0.3601
+LeafCNN (no aug),128x128 image,0.9908,0.9899,0.9876,0.9886,25,0.9875,0.9847,391466.0,4.5509,3.3273,0.7826
+LeafCNN (aug),128x128 image,0.9905,0.9885,0.9867,0.9875,26,0.9894,0.9877,391466.0,6.1165,3.4828,1.0808
+ResNet18,224x224 image,0.993,0.9908,0.99,0.9903,19,0.9905,0.9871,11181642.0,8.6535,16.413,3.2099

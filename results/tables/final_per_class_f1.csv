@@ -1,0 +1,11 @@
+class,SVM-RBF + colour,DNN,LeafCNN (no aug),LeafCNN (aug),ResNet18
+bacterial_spot,0.9642,0.9219,0.9938,0.9984,0.9922
+early_blight,0.92,0.6554,0.98,0.9622,0.9655
+healthy,0.9873,0.9417,1.0,0.9979,1.0
+late_blight,0.9284,0.8242,0.9824,0.9895,0.9843
+leaf_mold,0.9682,0.8169,0.9965,0.9931,0.9896
+mosaic_virus,0.9381,0.844,0.991,0.9912,0.9912
+septoria_leaf_spot,0.9775,0.879,0.9925,0.9887,0.9981
+spider_mites_two_spotted_spider_mite,0.947,0.8673,0.9805,0.9822,0.9941
+target_spot,0.9469,0.7897,0.971,0.9739,0.9881
+yellow_leaf_curl_virus,0.9782,0.9614,0.9988,0.9975,0.9994

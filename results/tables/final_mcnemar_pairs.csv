@@ -1,0 +1,11 @@
+model A,model B,only A right,only B right,p_value_exact,significant (p < 0.05),"significant (Bonferroni, p < 0.005)"
+SVM-RBF + colour,DNN,276,63,6.263715517773816e-33,True,True
+SVM-RBF + colour,LeafCNN (no aug),16,94,1.2897655647164703e-14,True,True
+SVM-RBF + colour,LeafCNN (aug),16,93,2.2089187156338813e-14,True,True
+SVM-RBF + colour,ResNet18,17,101,1.0064796200415152e-15,True,True
+DNN,LeafCNN (no aug),13,304,3.195701131684035e-73,True,True
+DNN,LeafCNN (aug),9,299,2.4150759595291182e-76,True,True
+DNN,ResNet18,13,310,6.396122230505961e-75,True,True
+LeafCNN (no aug),LeafCNN (aug),17,16,1.0,False,False
+LeafCNN (no aug),ResNet18,15,21,0.4050322461407632,False,False
+LeafCNN (aug),ResNet18,16,23,0.3367836351899315,False,False
