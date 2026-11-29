@@ -170,6 +170,7 @@ class LeafDataset(Dataset):
     """
 
     def __init__(self, split: str, transform: transforms.Compose | None = None) -> None:
+        """Read the image paths and labels of one split (see the class docstring for the arguments)."""
         df = get_split(split)
         self.paths: list[Path] = [PROJECT_ROOT / p for p in df["path"]]
         self.labels: list[int] = df["label"].tolist()

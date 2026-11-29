@@ -52,6 +52,7 @@ class DNN(nn.Module):
         num_classes: int = NUM_CLASSES,
         dropout: float = 0.3,
     ) -> None:
+        """Build the layers (see the class docstring for the arguments)."""
         super().__init__()
         input_size = 3 * img_size * img_size
 
@@ -137,6 +138,7 @@ class LeafCNN(nn.Module):
         channels: Sequence[int] = (32, 64, 128, 256),
         dropout: float = 0.3,
     ) -> None:
+        """Build the layers (see the class docstring for the arguments)."""
         super().__init__()
         self.block1 = conv_block(3, channels[0])
         self.block2 = conv_block(channels[0], channels[1])

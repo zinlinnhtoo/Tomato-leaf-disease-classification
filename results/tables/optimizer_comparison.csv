@@ -1,9 +1,9 @@
 experiment,run,train_images,best_val_acc,best_epoch,final_val_acc,final_train_loss,val_acc_after_3_epochs,time_s
-optimizer,SGD (lr=0.01),5000,0.8322,13,0.8253,0.2165,0.7643,23.9
-optimizer,SGD + momentum (lr=0.01),5000,0.8374,15,0.8374,0.2007,0.7885,31.5
-optimizer,RMSprop (lr=1e-3),5000,0.8414,15,0.8414,0.1816,0.7904,39.7
-optimizer,Adam (lr=1e-3),5000,0.8337,15,0.8337,0.202,0.7974,48.2
-learning rate,Adam lr=1e-01,5000,0.7709,14,0.7592,0.982,0.6259,48.1
-learning rate,Adam lr=1e-02,5000,0.8392,15,0.8392,0.3274,0.7698,49.5
-learning rate,Adam lr=1e-04,5000,0.8278,15,0.8278,0.2073,0.7698,49.2
-learning rate,Adam lr=1e-05,5000,0.7867,15,0.7867,0.6354,0.6964,47.8
+optimizer,SGD (lr=0.01),12712,0.8737,13,0.8737,0.2332,0.8282,18.2
+optimizer,SGD + momentum (lr=0.01),12712,0.8873,14,0.8822,0.2162,0.8502,23.5
+optimizer,RMSprop (lr=1e-3),12712,0.8899,15,0.8899,0.2034,0.8432,29.1
+optimizer,Adam (lr=1e-3),12712,0.8866,14,0.8862,0.2186,0.8561,33.0
+learning rate,Adam lr=1e-01,12712,0.8021,15,0.8021,0.9488,0.7019,34.8
+learning rate,Adam lr=1e-02,12712,0.877,12,0.8752,0.3409,0.8407,33.2
+learning rate,Adam lr=1e-04,12712,0.8759,13,0.8726,0.2159,0.8275,32.8
+learning rate,Adam lr=1e-05,12712,0.8458,14,0.8447,0.4563,0.7544,32.9

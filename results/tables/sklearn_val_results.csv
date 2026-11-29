@@ -1,21 +1,21 @@
 feature,model,best_params,cv_f1_macro,val_accuracy,val_f1_macro,fit_time_s
-color,LogReg,{'C': 1.0},0.8542,0.8744,0.8509,6.4
-color,SVM-RBF,{'C': 10},0.9436,0.9629,0.956,8.9
-color,RandomForest,{'max_depth': 20},0.9258,0.9343,0.9292,19.3
-color,KNN,"{'n_neighbors': 3, 'weights': 'distance'}",0.9102,0.9339,0.9244,1.0
-texture,LogReg,{'C': 1.0},0.4358,0.5848,0.4643,0.9
-texture,SVM-RBF,{'C': 10},0.5789,0.6674,0.5777,5.0
-texture,RandomForest,{'max_depth': 20},0.5212,0.6112,0.5161,9.9
-texture,KNN,"{'n_neighbors': 7, 'weights': 'distance'}",0.4739,0.5745,0.4793,0.2
-hog,LogReg,{'C': 0.01},0.5509,0.6384,0.5659,27.5
-hog,SVM-RBF,{'C': 10},0.6577,0.7375,0.6726,413.2
-hog,RandomForest,{'max_depth': None},0.3927,0.5617,0.4131,123.7
-hog,KNN,"{'n_neighbors': 3, 'weights': 'distance'}",0.5429,0.6601,0.567,14.9
-raw,LogReg,{'C': 0.01},0.7097,0.7849,0.7312,76.4
-raw,SVM-RBF,{'C': 10},0.8252,0.8847,0.8503,339.0
-raw,RandomForest,{'max_depth': 20},0.6359,0.7731,0.6634,180.6
-raw,KNN,"{'n_neighbors': 3, 'weights': 'distance'}",0.5808,0.6828,0.6114,24.0
-combined,LogReg,{'C': 0.01},0.8524,0.8913,0.8609,11.8
-combined,SVM-RBF,{'C': 10},0.867,0.909,0.8785,337.3
-combined,RandomForest,{'max_depth': 20},0.8703,0.9079,0.8869,124.7
-combined,KNN,"{'n_neighbors': 3, 'weights': 'distance'}",0.6696,0.7606,0.693,15.8
+color,LogReg,{'C': 1.0},0.8543,0.8744,0.8509,4.6
+color,SVM-RBF,{'C': 10},0.9436,0.9629,0.956,5.6
+color,RandomForest,{'max_depth': 20},0.9258,0.9343,0.9292,19.8
+color,KNN,"{'n_neighbors': 3, 'weights': 'distance'}",0.9102,0.9339,0.9244,0.9
+texture,LogReg,{'C': 1.0},0.4358,0.5848,0.4643,1.0
+texture,SVM-RBF,{'C': 10},0.5789,0.6674,0.5777,6.4
+texture,RandomForest,{'max_depth': 20},0.5212,0.6112,0.5161,12.5
+texture,KNN,"{'n_neighbors': 7, 'weights': 'distance'}",0.4739,0.5745,0.4793,0.4
+hog,LogReg,{'C': 0.01},0.551,0.6384,0.5659,22.7
+hog,SVM-RBF,{'C': 10},0.6577,0.7375,0.6726,444.6
+hog,RandomForest,{'max_depth': None},0.3927,0.5617,0.4131,165.6
+hog,KNN,"{'n_neighbors': 3, 'weights': 'distance'}",0.5429,0.6601,0.567,11.9
+raw,LogReg,{'C': 0.01},0.7095,0.7849,0.7312,97.8
+raw,SVM-RBF,{'C': 10},0.8252,0.8847,0.8503,389.7
+raw,RandomForest,{'max_depth': 20},0.6359,0.7731,0.6634,241.4
+raw,KNN,"{'n_neighbors': 3, 'weights': 'distance'}",0.5808,0.6828,0.6114,21.7
+combined,LogReg,{'C': 0.01},0.8525,0.8913,0.8609,12.7
+combined,SVM-RBF,{'C': 10},0.867,0.909,0.8785,372.8
+combined,RandomForest,{'max_depth': 20},0.8703,0.9079,0.8869,166.4
+combined,KNN,"{'n_neighbors': 3, 'weights': 'distance'}",0.6696,0.7606,0.693,13.1

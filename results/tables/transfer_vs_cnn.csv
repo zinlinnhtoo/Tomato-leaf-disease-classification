@@ -1,4 +1,4 @@
 model,img_size,params,pretrained,epochs_run,best_epoch,train_time_min,val_loss,val_accuracy,val_f1_macro,val_errors,sec_per_epoch
-"ResNet18 (ImageNet, fine-tuned)",224,11181642,True,15,15,8.7,0.0325,0.9905,0.9871,26,34.8
-"LeafCNN, no augmentation",128,391466,False,25,20,4.6,0.0405,0.9875,0.9847,34,11.0
-"LeafCNN, with augmentation",128,391466,False,30,27,6.1,0.039,0.9894,0.9877,29,12.2
+"ResNet18 (ImageNet, fine-tuned)",224,11181642,True,15,15,8.5,0.0325,0.9905,0.9871,26,34.0
+"LeafCNN, no augmentation",128,391466,False,25,20,4.7,0.0405,0.9875,0.9847,34,11.3
+"LeafCNN, with augmentation",128,391466,False,30,27,6.2,0.039,0.9894,0.9877,29,12.4
