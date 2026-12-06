@@ -10,6 +10,9 @@ Grad-CAM) · optimisation (SGD, momentum, RMSprop, Adam, learning rates, Rosenbr
 (cross-entropy as likelihood, confidence intervals, McNemar's test, calibration) · scikit-learn classification and
 clustering · PyTorch DNN / CNN.
 
+**Detailed walkthrough:** see [report/project_detail.md](report/project_detail.md) for a file-by-file description,
+the most important functions, and which files have the most impact on the results.
+
 ---
 
 ## Results
