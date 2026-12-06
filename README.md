@@ -1,8 +1,8 @@
 # Plant Leaf Disease Detection: Comparing Classical Machine Learning and Deep Learning
 
-University term project. We classify **tomato leaf images into 10 classes** (9 diseases + healthy) and compare four
+University term project. I classify **tomato leaf images into 10 classes** (9 diseases + healthy) and compare four
 families of models on the **same** data split: classical machine learning on hand-crafted features, a fully connected
-neural network, a CNN trained from scratch, and transfer learning with ResNet18. We then look beyond test accuracy:
+neural network, a CNN trained from scratch, and transfer learning with ResNet18. I then look beyond test accuracy:
 statistical significance, Grad-CAM explanations, a shortcut found in the data, and robustness to real-world conditions.
 
 **Course topics covered:** Python · linear algebra (PCA, convolution as a dot product) · calculus (backpropagation,
@@ -30,7 +30,7 @@ intervals; train times are on an RTX 4050 Laptop GPU (SVM: CPU); inference is ba
 | SVM (RBF) + colour histogram ² | 96 colour features | 0.962 [0.954, 0.969] | 0.956 | 103 | — | 6 s | 1.7 |
 | DNN (512-256) | 64×64 pixels | 0.884 [0.871, 0.895] | 0.850 | 316 | 6.4 M | 2.1 min | 1.0 |
 
-¹ Our **pre-registered best model**, chosen on the validation set before the test set was used.
+¹ My **pre-registered best model**, chosen on the validation set before the test set was used.
 ² Best of 20 classical combinations (4 classifiers × 5 feature sets), chosen on the validation set.
 
 ![Test accuracy and macro-F1](results/figures/final_test_accuracy_f1.png)
@@ -77,7 +77,7 @@ intervals; train times are on an RTX 4050 Laptop GPU (SVM: CPU); inference is ba
 | mosaic virus | 261 | 56 | 56 | 373 | 2.1% |
 
 - **Split:** stratified 70 / 15 / 15 (seed 42), created once and saved to `data/splits.csv`. Every model uses it.
-- **Imbalance:** the largest class is 14× the smallest, so we report **macro-F1** alongside accuracy.
+- **Imbalance:** the largest class is 14× the smallest, so I report **macro-F1** alongside accuracy.
 - **Evaluation rules:** tuning, early stopping and model selection use the **validation** set only. The test set is
   used once per final model, in notebook 05.
 
