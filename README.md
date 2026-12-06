@@ -268,7 +268,6 @@ Plant/
 I used **Claude (Anthropic)**, an AI coding assistant, during this project:
 
 - **Code:** it helped write and document the Python modules in `src/`, the notebooks, `run_all.py` and `app.py`.
-  Commits it contributed to are marked `Co-Authored-By: Claude` in the git history.
 - **Documentation:** it helped write this README and the walkthrough in `report/project_detail.md`.
 - **My part:** I set the project goal, the dataset, the models to compare and the evaluation rules (fixed stratified
   split, no tuning on the test set, scalers fitted on train only). These are written down in `CLAUDE.md`, the
