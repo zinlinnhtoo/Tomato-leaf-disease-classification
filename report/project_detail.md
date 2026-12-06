@@ -229,3 +229,11 @@ findings:
    executes all ten notebooks in order (about 1.5 hours on a GPU).
 4. Use `python run_all.py --skip-data --start 04` to rerun from a given notebook.
 5. Start the demo with `python app.py` and open http://127.0.0.1:7860.
+
+---
+
+## AI use
+
+This walkthrough was drafted with Claude (Anthropic), an AI assistant, from the project's code and result tables, and
+then reviewed by me. See the "AI use" section of the [README](../README.md) for how AI was used in the project as a
+whole.
